@@ -1,175 +1,109 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Support · Ink &amp; Ditto</title>
-<meta name="description" content="Help with Ink &amp; Ditto: syncing between Mac and iPhone, connecting Ditto, and getting in touch.">
-<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)">
+<title>Support · Ink</title>
+<meta name="description" content="Help with Ink for iPhone, and how to write to us.">
+<meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
 <script>
-  // The look chosen on the home page, before the first paint, with the theme colour to match.
+  // The look chosen on the front page, before the first paint, with the theme colour to match.
   try {
     var t = localStorage.getItem("theme");
     if (t === "light" || t === "dark") {
       document.documentElement.dataset.theme = t;
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.remove(); });
-      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#14130F" : "#F7F4EE";
+      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#0B0B0B" : "#FBFAF9";
       document.head.appendChild(m);
     }
   } catch (e) {}
 </script>
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon-ink.png">
+<link rel="apple-touch-icon" href="assets/icon-ink.png">
 <style>
-/* Layout: the page is a note — one centred column of words, with the Markdown marks (##, -, [ ])
-   hanging in a margin to its left, as they do in the app. Ditto stands in that margin beside the
-   one line it's working on. */
+/* The old site's page for words: one centred column, as a note is set in the app. San Francisco throughout,
+   the paper and ink of the front page, graphite only. */
 :root {
-  --paper: #F7F4EE;
-  --ink: #1C1A15;
-  --ink-2: rgba(28, 26, 21, 0.62);
-  --rule: rgba(28, 26, 21, 0.38);
-  --fill: rgba(28, 26, 21, 0.06);
-  --your-move: #AE3F2E;
+  --paper: #FBFAF9;
+  --ink: #171717;
+  --ink-2: rgba(23, 23, 23, 0.62);
+  --rule: rgba(23, 23, 23, 0.38);
+  --fill: rgba(23, 23, 23, 0.06);
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --serif: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --column: 40rem;
-  --hang: 3.25rem;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #14130F; --ink: #F2EEE6; --ink-2: rgba(242, 238, 230, 0.66); --rule: rgba(242, 238, 230, 0.4);
-    --fill: rgba(242, 238, 230, 0.07); --your-move: #E25F4A; color-scheme: dark;
+    --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+    --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #14130F; --ink: #F2EEE6; --ink-2: rgba(242, 238, 230, 0.66); --rule: rgba(242, 238, 230, 0.4);
-  --fill: rgba(242, 238, 230, 0.07); --your-move: #E25F4A; color-scheme: dark;
+  --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+  --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
 }
 
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-  padding-inline: 1rem;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
 }
-.page { max-width: calc(var(--column) + var(--hang)); margin-inline: auto; padding-block: 3.5rem 5rem; padding-left: var(--hang); position: relative; }
-@media (max-width: 40rem) { .page { padding-left: 0; } :root { --hang: 0rem; } }
+/* (The old page kept a margin on the left for Markdown marks; these pages have none, so the column is centred.) */
+.page { max-width: var(--column); margin-inline: auto; padding-block: 3.5rem 5rem; position: relative; }
 
-img, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* The marks that hang in the margin, in rule ink, exactly where the app puts them. */
-.mark { position: absolute; left: calc(-1 * var(--hang)); width: calc(var(--hang) - 0.75rem); text-align: right;
-  color: var(--rule); font: 500 0.95em var(--mono); user-select: none; }
-@media (max-width: 40rem) { .mark { display: none; } }
-
-.lockup { width: min(15rem, 62vw); margin-bottom: 2.25rem; }
-.lockup source, .lockup img { width: 100%; }
-
-h1 { font: 600 clamp(2.4rem, 6.4vw, 3.6rem)/1.05 var(--sans); letter-spacing: -0.025em; margin: 0 0 1.25rem; text-wrap: balance; }
-.pair { font: 400 clamp(1.25rem, 2.6vw, 1.5rem)/1.4 var(--serif); margin: 0 0 1.5rem; color: var(--ink); text-wrap: balance; }
-.lede { color: var(--ink-2); margin: 0 0 2rem; max-width: 34rem; }
-.status { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
-.soon { color: var(--ink-2); font-size: 0.95rem; }
-
-section { position: relative; margin-top: 5.5rem; }
-h2 { position: relative; font: 600 1.6rem/1.2 var(--sans); letter-spacing: -0.015em; margin: 0 0 1rem; text-wrap: balance; }
-h2 .mark { top: 0.18em; font-size: 0.6em; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 p { margin: 0 0 1rem; max-width: 36rem; }
-.quiet { color: var(--ink-2); }
+strong { font-weight: 600; }
+.nb { white-space: nowrap; }
 
-.film { margin-top: 3.5rem; border-radius: 14px; overflow: hidden; background: var(--fill); aspect-ratio: 16 / 9; }
-.film video { width: 100%; height: 100%; object-fit: cover; }
-.caption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.6rem; }
-
-.shot { margin: 1.75rem 0 0; }
-.shot img { border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.08); }
-.shot .dark { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot .light { display: none; } :root:not([data-theme="light"]) .shot .dark { display: block; } }
-:root[data-theme="dark"] .shot .light { display: none; }
-:root[data-theme="dark"] .shot .dark { display: block; }
-
-/* The iPhone, two up: raw screens, their corners rounded as the phone's are (55 of 440 pt). */
-.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 1.25rem; justify-content: start; }
-.phones img { border-radius: 12.5% / 5.75%; box-shadow: 0 0 0 1px var(--fill), 0 1px 2px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.08); }
-@media (max-width: 30rem) { .phones { gap: 0.75rem; } }
-.iphone { margin-top: 2.5rem; }
-
-/* A list set the way Ink sets one: the bullet drawn, the words on one edge. */
-ul.proofs { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.55rem; }
-ul.proofs li { position: relative; padding-left: 1.6rem; }
-ul.proofs li::before { content: ""; position: absolute; left: 0.45rem; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
-
-/* The line, handed over: Ditto in the margin, the work in four steps. */
-.line { position: relative; font-size: 1.125rem; padding: 0.15rem 0; margin: 1.5rem 0 0.25rem; }
-.ditto-mark { position: absolute; left: calc(-1 * var(--hang) + 0.85rem); top: 0.38rem; width: 20px; height: 20px; }
-@media (max-width: 40rem) { .ditto-mark { position: static; display: inline-block; vertical-align: -3px; margin-right: 0.4rem; } }
-.ditto-mark .dot { fill: var(--your-move); }
-kbd { font: 500 0.85em var(--mono); padding: 0.1em 0.4em; border-radius: 6px; background: var(--fill); border: 1px solid var(--rule); }
-
-ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
-ol.steps li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.25rem 0.5rem; }
-ol.steps li::before { content: counter(step) "."; color: var(--ink-2); font-variant-numeric: tabular-nums; text-align: right; padding-right: 0.25rem; }
-ol.steps strong { font-weight: 600; }
-
-.decision { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1.25rem 0 0.4rem; }
-.decision span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
-.decision .ship { background: var(--ink); color: var(--paper); }
-.decision .ask { background: var(--fill); }
-.decision .discard { color: var(--ink-2); font-weight: 500; }
-.effect { font-size: 0.85rem; color: var(--ink-2); font-family: var(--mono); }
-
-blockquote { margin: 1.5rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); font: 400 1.2rem/1.5 var(--serif); color: var(--ink); max-width: 34rem; }
-
-.faq { display: grid; gap: 1.25rem; margin-top: 1rem; }
-.faq h3 { font: 600 1.05rem/1.35 var(--sans); margin: 0 0 0.3rem; }
-.faq p { margin: 0; color: var(--ink-2); }
-
-hr { border: 0; height: 1px; background: var(--rule); margin: 5rem 0 2rem; }
-footer { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: center; color: var(--ink-2); font-size: 0.9rem; }
-footer img { width: 6.5rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .ditto-mark .eyes { animation: blink 6s infinite; transform-origin: 10px 10px; }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-}
-</style>
-<style>
-.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; }
-.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; }
-.doc p, .doc li { max-width: 38rem; }
+.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; text-wrap: balance; }
+.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; text-wrap: balance; }
+.doc p, .doc li { max-width: 38rem; text-wrap: pretty; }
+.doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.doc li { margin-bottom: 0.35rem; }
 .doc .meta { color: var(--ink-2); margin: 0 0 2rem; }
-.doc .back { display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
-.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; }
+.doc .back { position: relative; display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
+.doc .back::after { content: ""; position: absolute; inset: -0.55rem -0.75rem; }   /* a finger's room, without moving anything */
+@media (hover: hover) { .doc .back:hover { color: var(--ink); } }
+.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main class="page doc">
-<a class="back" href="./">← Ink &amp; Ditto</a>
+<a class="back" href="./">← Ink</a>
 <h1>Support</h1>
-<p class="meta">Write to <a href="mailto:support@inkandditto.com">support@inkandditto.com</a>. A person reads every message.</p>
-
+<p class="meta">Write to <a href="mailto:support@inkandditto.com">support@inkandditto.com</a>. A person reads every message. Say what you did, what happened and which iPhone you have.</p>
+<h2>Find a missing note</h2>
+<p>On Home, tap Ditto, the drop of ink at the top, then Recently Deleted. Open the note and tap Recover to put it back where it was. If Recently Deleted isn’t in the menu, there’s nothing in it.</p>
+<p>If your note isn’t there, tap Ditto, then Settings, and look at Location. That’s the folder Ink is reading. Notes kept anywhere else don’t show until you choose their folder.</p>
+<p>A deleted note stays in Recently Deleted for 30&nbsp;days. After that it’s gone, and so are the spare copies Ink kept of it on your iPhone. Your other devices keep theirs until you delete Ink there, and copies may be in your iPhone’s backup, as <a href="privacy">Privacy</a> explains.</p>
+<h2>Keep your notes in iCloud</h2>
+<p>In Settings, tap Location, then Choose Folder…, and pick a folder in iCloud Drive. Ink offers to move your notes there, and tells you first if any have to stay behind, as locked notes sometimes do. Those are safe. Set Location back to On My iPhone and you’ll see them.</p>
+<h2 id="bring">Bring your notes with you</h2>
+<p>In Settings, Import Notes… has the steps for Apple Notes, Bear, Obsidian and Notion, and for other apps that export Markdown. Ink brings in copies, so nothing changes in the other app.</p>
+<p>On an iPhone, Apple Notes hands over one note at a time. If you have a Mac, you can export them from there together. Ink can’t read what Google Keep and Evernote export.</p>
+<h2>Lock a note</h2>
+<p>Touch and hold a note on Home and choose Lock. Its words are encrypted, and Face ID or your passcode opens them. Its title, pictures and files aren’t encrypted.</p>
+<p>The key is in your iPhone’s keychain. With iCloud Keychain on, your other devices can open the note too. Without it, only that iPhone can. We don’t have a copy, so if the key is lost we can’t open the note for you.</p>
+<p>To make it an ordinary note again, touch and hold it and choose Remove Lock.</p>
+<h2>Keep a day</h2>
+<p>Write a day in a to-do, like “Dad’s cake on Saturday”, and Ink shows the date beside it. Tap the date and add it to Reminders or Calendar. That keeps it. On the day, Ditto tells you, at the top of Ink’s Home.</p>
+<p>If you’ve kept several things for one day, Ditto says one at a time: tick it, and it says the next. If you’ve just finished a list or brought a note back, that comes first. From 10 at night until 6 in the morning, Ditto is half asleep and says only how late it is. Reminders and Calendar have everything you added.</p>
+<p>To take a day off a to-do, tap it and choose Remove from Note. It stays in Reminders or Calendar until you delete it there.</p>
+<h2>Does Ditto read your notes?</h2>
+<p>Only on your iPhone, by simple rules, and it sends nothing anywhere. It never writes in your notes, and it doesn’t look inside a locked one. If you’d rather it said less, turn off Suggestions in Settings.</p>
+<h2>Suggestions</h2>
+<p>With Suggestions off in Settings, Ditto won’t offer dates, or mention your lists, your days or old notes on Home. It stays where it is, and still tells you how many notes you’ve written in today.</p>
+<h2>Take your notes elsewhere</h2>
+<p>They’re Markdown files already. In the Files app, look in On My iPhone, then Ink, or in the folder you chose. Only Ink can open a locked note, so remove its lock first.</p>
 <h2>What you need</h2>
-<p>Ink &amp; Ditto for Mac needs macOS 15 or later. Ink &amp; Ditto for iPhone needs iOS 26 or later.</p>
-
-<h2>Keeping your Mac and iPhone in step</h2>
-<p>Keep your notes in <code>iCloud Drive › Ink</code>. On the Mac, that’s the default. On the iPhone, open the sidebar, tap <strong>Settings</strong> at the bottom left, then <strong>Change Folder…</strong>, and choose <strong>iCloud Drive › Ink</strong>.</p>
-
-<h2>Connecting Ditto</h2>
-<p>Ditto runs on your Mac, using Claude Code with your own Claude account. In Ink, open Ditto and follow <strong>Connect</strong>. Then put the cursor on a line and press <strong>⌘↩</strong>. For code, Ditto works in your project on a branch of its own; for anything else, it writes a draft for you to copy. Either way, it asks you once: <strong>Ship It</strong>, <strong>Ask for Changes</strong> or <strong>Discard</strong>.</p>
-
-<h2>Where your notes are</h2>
-<p>They’re plain Markdown files in your notes folder, readable by any app, so you can back them up, move them or open them elsewhere at any time. Deleted notes wait in Recently Deleted for 30 days.</p>
-
-<h2>Something not right?</h2>
-<p>Write to <a href="mailto:support@inkandditto.com">support@inkandditto.com</a> with what you did, what you expected and what happened, plus your Mac or iPhone model and system version.</p>
-
+<p>An iPhone with iOS&nbsp;26 or later.</p>
+<p>The <a href="mac">earlier Ink for Mac</a> works differently. For help with it, write to the same address and say which Mac you have.</p>
 </main>
 </body>
 </html>

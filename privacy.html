@@ -1,192 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy · Ink &amp; Ditto</title>
-<meta name="description" content="Ink &amp; Ditto collects nothing. What stays on your devices, and what Claude reads when you hand Ditto a line.">
-<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)">
+<title>Privacy · Ink</title>
+<meta name="description" content="We don’t collect anything about you, and we can’t see your notes.">
+<meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
 <script>
-  // The look chosen on the home page, before the first paint, with the theme colour to match.
+  // The look chosen on the front page, before the first paint, with the theme colour to match.
   try {
     var t = localStorage.getItem("theme");
     if (t === "light" || t === "dark") {
       document.documentElement.dataset.theme = t;
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.remove(); });
-      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#14130F" : "#F7F4EE";
+      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#0B0B0B" : "#FBFAF9";
       document.head.appendChild(m);
     }
   } catch (e) {}
 </script>
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon-ink.png">
+<link rel="apple-touch-icon" href="assets/icon-ink.png">
 <style>
-/* Layout: the page is a note — one centred column of words, with the Markdown marks (##, -, [ ])
-   hanging in a margin to its left, as they do in the app. Ditto stands in that margin beside the
-   one line it's working on. */
+/* The old site's page for words: one centred column, as a note is set in the app. San Francisco throughout,
+   the paper and ink of the front page, graphite only. */
 :root {
-  --paper: #F7F4EE;
-  --ink: #1C1A15;
-  --ink-2: rgba(28, 26, 21, 0.62);
-  --rule: rgba(28, 26, 21, 0.38);
-  --fill: rgba(28, 26, 21, 0.06);
-  --your-move: #AE3F2E;
+  --paper: #FBFAF9;
+  --ink: #171717;
+  --ink-2: rgba(23, 23, 23, 0.62);
+  --rule: rgba(23, 23, 23, 0.38);
+  --fill: rgba(23, 23, 23, 0.06);
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --serif: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --column: 40rem;
-  --hang: 3.25rem;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #14130F; --ink: #F2EEE6; --ink-2: rgba(242, 238, 230, 0.66); --rule: rgba(242, 238, 230, 0.4);
-    --fill: rgba(242, 238, 230, 0.07); --your-move: #E25F4A; color-scheme: dark;
+    --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+    --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #14130F; --ink: #F2EEE6; --ink-2: rgba(242, 238, 230, 0.66); --rule: rgba(242, 238, 230, 0.4);
-  --fill: rgba(242, 238, 230, 0.07); --your-move: #E25F4A; color-scheme: dark;
+  --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+  --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
 }
 
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-  padding-inline: 1rem;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
 }
-.page { max-width: calc(var(--column) + var(--hang)); margin-inline: auto; padding-block: 3.5rem 5rem; padding-left: var(--hang); position: relative; }
-@media (max-width: 40rem) { .page { padding-left: 0; } :root { --hang: 0rem; } }
+/* (The old page kept a margin on the left for Markdown marks; these pages have none, so the column is centred.) */
+.page { max-width: var(--column); margin-inline: auto; padding-block: 3.5rem 5rem; position: relative; }
 
-img, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* The marks that hang in the margin, in rule ink, exactly where the app puts them. */
-.mark { position: absolute; left: calc(-1 * var(--hang)); width: calc(var(--hang) - 0.75rem); text-align: right;
-  color: var(--rule); font: 500 0.95em var(--mono); user-select: none; }
-@media (max-width: 40rem) { .mark { display: none; } }
-
-.lockup { width: min(15rem, 62vw); margin-bottom: 2.25rem; }
-.lockup source, .lockup img { width: 100%; }
-
-h1 { font: 600 clamp(2.4rem, 6.4vw, 3.6rem)/1.05 var(--sans); letter-spacing: -0.025em; margin: 0 0 1.25rem; text-wrap: balance; }
-.pair { font: 400 clamp(1.25rem, 2.6vw, 1.5rem)/1.4 var(--serif); margin: 0 0 1.5rem; color: var(--ink); text-wrap: balance; }
-.lede { color: var(--ink-2); margin: 0 0 2rem; max-width: 34rem; }
-.status { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
-.soon { color: var(--ink-2); font-size: 0.95rem; }
-
-section { position: relative; margin-top: 5.5rem; }
-h2 { position: relative; font: 600 1.6rem/1.2 var(--sans); letter-spacing: -0.015em; margin: 0 0 1rem; text-wrap: balance; }
-h2 .mark { top: 0.18em; font-size: 0.6em; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 p { margin: 0 0 1rem; max-width: 36rem; }
-.quiet { color: var(--ink-2); }
+strong { font-weight: 600; }
+.nb { white-space: nowrap; }
 
-.film { margin-top: 3.5rem; border-radius: 14px; overflow: hidden; background: var(--fill); aspect-ratio: 16 / 9; }
-.film video { width: 100%; height: 100%; object-fit: cover; }
-.caption { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.6rem; }
-
-.shot { margin: 1.75rem 0 0; }
-.shot img { border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.08); }
-.shot .dark { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot .light { display: none; } :root:not([data-theme="light"]) .shot .dark { display: block; } }
-:root[data-theme="dark"] .shot .light { display: none; }
-:root[data-theme="dark"] .shot .dark { display: block; }
-
-/* The iPhone, two up: raw screens, their corners rounded as the phone's are (55 of 440 pt). */
-.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 1.25rem; justify-content: start; }
-.phones img { border-radius: 12.5% / 5.75%; box-shadow: 0 0 0 1px var(--fill), 0 1px 2px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.08); }
-@media (max-width: 30rem) { .phones { gap: 0.75rem; } }
-.iphone { margin-top: 2.5rem; }
-
-/* A list set the way Ink sets one: the bullet drawn, the words on one edge. */
-ul.proofs { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.55rem; }
-ul.proofs li { position: relative; padding-left: 1.6rem; }
-ul.proofs li::before { content: ""; position: absolute; left: 0.45rem; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
-
-/* The line, handed over: Ditto in the margin, the work in four steps. */
-.line { position: relative; font-size: 1.125rem; padding: 0.15rem 0; margin: 1.5rem 0 0.25rem; }
-.ditto-mark { position: absolute; left: calc(-1 * var(--hang) + 0.85rem); top: 0.38rem; width: 20px; height: 20px; }
-@media (max-width: 40rem) { .ditto-mark { position: static; display: inline-block; vertical-align: -3px; margin-right: 0.4rem; } }
-.ditto-mark .dot { fill: var(--your-move); }
-kbd { font: 500 0.85em var(--mono); padding: 0.1em 0.4em; border-radius: 6px; background: var(--fill); border: 1px solid var(--rule); }
-
-ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
-ol.steps li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.25rem 0.5rem; }
-ol.steps li::before { content: counter(step) "."; color: var(--ink-2); font-variant-numeric: tabular-nums; text-align: right; padding-right: 0.25rem; }
-ol.steps strong { font-weight: 600; }
-
-.decision { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1.25rem 0 0.4rem; }
-.decision span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
-.decision .ship { background: var(--ink); color: var(--paper); }
-.decision .ask { background: var(--fill); }
-.decision .discard { color: var(--ink-2); font-weight: 500; }
-.effect { font-size: 0.85rem; color: var(--ink-2); font-family: var(--mono); }
-
-blockquote { margin: 1.5rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); font: 400 1.2rem/1.5 var(--serif); color: var(--ink); max-width: 34rem; }
-
-.faq { display: grid; gap: 1.25rem; margin-top: 1rem; }
-.faq h3 { font: 600 1.05rem/1.35 var(--sans); margin: 0 0 0.3rem; }
-.faq p { margin: 0; color: var(--ink-2); }
-
-hr { border: 0; height: 1px; background: var(--rule); margin: 5rem 0 2rem; }
-footer { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: center; color: var(--ink-2); font-size: 0.9rem; }
-footer img { width: 6.5rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .ditto-mark .eyes { animation: blink 6s infinite; transform-origin: 10px 10px; }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-}
-</style>
-<style>
-.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; }
-.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; }
-.doc p, .doc li { max-width: 38rem; }
+.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; text-wrap: balance; }
+.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; text-wrap: balance; }
+.doc p, .doc li { max-width: 38rem; text-wrap: pretty; }
 .doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
-.doc li { margin-bottom: 0.25rem; }
+.doc li { margin-bottom: 0.35rem; }
 .doc .meta { color: var(--ink-2); margin: 0 0 2rem; }
-.doc .back { display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
-.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; }
+.doc .back { position: relative; display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
+.doc .back::after { content: ""; position: absolute; inset: -0.55rem -0.75rem; }   /* a finger's room, without moving anything */
+@media (hover: hover) { .doc .back:hover { color: var(--ink); } }
+.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main class="page doc">
-<a class="back" href="./">← Ink &amp; Ditto</a>
+<a class="back" href="./">← Ink</a>
+<!-- ============================================================
+     THE DATE OF THIS POLICY. Set it here; it's nowhere else.
+     20 December 2026 is a stand-in, set while the site was made.
+     On the day Ink 2.0 for iPhone is released, change it to that
+     day's date and publish this page.
+     ============================================================ -->
 <h1>Privacy</h1>
-<p class="meta">Effective 14 October 2026</p>
-<p><strong>The short version: we collect nothing.</strong> There’s no account, no analytics, no advertising and no tracking. We have no servers that see your notes.</p>
-
+<p class="meta">Effective 25 December 2026</p>
+<p><strong>We don’t collect anything about you, and we can’t see your notes.</strong> There’s no account and there are no ads, and Ink never tells us what you do in it. Only two things ever reach us: what you email us, and crash reports, if you’ve told your iPhone or Mac to share those with developers.</p>
 <h2>Your notes</h2>
-<p>Your notes are plain Markdown files in a folder you choose: on your device, or in your iCloud Drive (<code>iCloud Drive › Ink</code>) so your Mac and iPhone stay in step. iCloud is Apple’s service, covered by <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. We never see your notes.</p>
-
-<h2>Ditto (on the Mac, only if you connect it)</h2>
-<p>Ditto does nothing until you connect it to your own Claude account. It works through Claude Code on your Mac.</p>
-<p>When you hand Ditto a line, Claude (made by Anthropic) reads what the job needs:</p>
+<p>They’re Markdown files in a folder you choose, on your device or in iCloud Drive. Pictures and files you add sit beside them, with a few small files of Ink’s own: which notes are pinned, the days you’ve kept, and the words Ink has read in your pictures and PDFs so search can find them. iCloud is Apple’s service, under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+<h2>Ink on your iPhone</h2>
+<p>Ink never goes on the internet by itself. Tap a link in a note and it opens in your browser.</p>
+<p><strong>Ditto</strong> reads your notes on your iPhone to spot a day in a <span class="nb">to-do</span>, see what’s left on a list, or find a note you wrote on this date a year or more ago. It also counts the notes you wrote in today, so it can tell you. The count stays on your iPhone and is never sent. Ditto works by simple rules, and it never writes in your notes. With Suggestions off in Settings, Ditto won’t offer dates, or mention your lists, your days or old notes on Home. It still counts today’s notes, and still sees when you tick the last thing on a list.</p>
+<p><strong>Search</strong> reads the words in your pictures, scans and PDFs on your iPhone. Your notes’ titles and words are also in Spotlight, Apple’s search on your iPhone, so you can find them from the Home Screen. For a locked note, that’s its title only.</p>
+<p><strong>The note widget</strong> shows a copy. Ink keeps your notes’ titles and first lines for it, in storage only Ink and its own extensions can read. For a locked note, that’s its title only.</p>
+<p><strong>Sharing to Ink</strong> from another app puts what you sent in that same storage, until Ink files it in your notes.</p>
+<p><strong>Spare copies</strong> are there so a failed save, or two devices changing one note, doesn’t lose your words. Ink keeps them outside your notes folder, where other apps can’t read them. When you lock a note, its copies on that device go. A deleted note keeps its copies while it waits in Recently Deleted. When it’s deleted for good, its copies on that device go too. Your other devices keep theirs until you delete Ink there. Copies may also be in your iPhone’s backup.</p>
+<p><strong>Handoff</strong> is Apple’s. With it on, your other devices signed in to the same Apple Account can be offered the note you have open. What’s sent is the note’s title and folder, your place in it, up to 40 characters either side, and a code for telling whether the note has changed. Never a locked note.</p>
+<p><strong>Dictation, Writing Tools and Siri</strong> are Apple’s too. They work in Ink as they do everywhere on your iPhone, only when you use them, under Apple’s privacy policy.</p>
+<h2>Locked notes</h2>
+<p>When you lock a note, its words are encrypted on your iPhone. Its title, pictures and files aren’t. The key is in your keychain, and goes to your other devices only if you use iCloud Keychain, which is Apple’s service. We don’t have it, so if it’s lost we can’t open the note for you.</p>
+<h2>What Ink asks for</h2>
+<p>Your iPhone asks you the first time you use each of these. You can say no to all of them and still use Ink.</p>
 <ul>
-<li>the line you handed it (or the section, if you handed over a section);</li>
-<li>the note’s title and the lines around it, up to eight either side;</li>
-<li>the part of your taste that applies;</li>
-<li>for code, your project on your Mac, which Claude Code reads and changes on a branch of Ditto’s own.</li>
+<li><strong>Camera:</strong> when you take a photo or scan a document into a note. The picture is kept with your notes.</li>
+<li><strong>Face ID:</strong> to open, share or unlock a locked note. Your iPhone tells Ink yes or no. Ink never sees your face or your passcode.</li>
+<li><strong>Reminders:</strong> when you choose Add to Reminders. Ink adds that one reminder. It looks through the open reminders due that day first, so it never adds the same one twice, and remembers only the one for your <span class="nb">to-do</span>.</li>
+<li><strong>Saving to Photos:</strong> when you choose Save Image. Ink can add a picture. It can’t look through your library.</li>
 </ul>
-<p>Ditto’s checks see the change it made. Anything Claude reads is handled under your agreement with Anthropic and <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>. Nothing goes to us. Ditto never pushes your code anywhere or messages anyone.</p>
-
-<h2>Ditto on the iPhone</h2>
-<p>The iPhone app shows and decides Ditto’s work through files in your own iCloud Drive. It talks to no server of ours.</p>
-
-<h2>Speaking a note (Mac)</h2>
-<p>When you speak a note on the Mac, the microphone is used only while the Inkling panel is open. Speech is turned into text on your Mac when it supports that; otherwise by Apple’s speech recognition, under Apple’s privacy policy. The iPhone app doesn’t use the microphone.</p>
-
+<p>Two things need no permission. When you choose a photo for a note, Apple’s picker gives Ink only the ones you pick. When you choose Add to Calendar, Apple’s own editor adds the event, and Ink can’t read your calendar.</p>
+<h2>Bringing notes in</h2>
+<p>Ink copies the files you choose into your notes folder, on your iPhone. Nothing is sent to the other app or to us.</p>
+<h2>Ink for Mac: Ditto, if you connect it</h2>
+<p>This is about the Mac app only. Ink on the iPhone has nothing to connect.</p>
+<p>On the Mac, Ditto sends nothing until you connect it to your own Claude account. Then it works through Claude Code on your Mac. When you hand it a line, Claude, made by Anthropic, reads what the job needs:</p>
+<ul>
+<li>the line you handed over, or the section, if you handed over a section</li>
+<li>the note’s title, and up to eight lines either side of the one you handed over</li>
+<li>your own notes on how you like things done, where they apply</li>
+<li>for code, your project on your Mac, which Claude Code reads and changes on a branch of Ditto’s own</li>
+</ul>
+<p>Ditto’s checks see the change it made. Anything Claude reads comes under your agreement with Anthropic and <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a>. Nothing goes to us. Ditto never pushes your code anywhere or messages anyone.</p>
+<h2>Ink for Mac: new versions</h2>
+<p>From version 1.2, Ink for Mac asks for one small file, <code>inkandditto.com/version.json</code>, to see if there’s a new version. It asks at most once a day, starting a day after you first open it. This is on until you turn it off, in Settings&nbsp;› General&nbsp;› Updates. Then Ink never&nbsp;asks.</p>
+<p><strong>What it sends:</strong> the file’s name, and the same few words for everyone: that it’s Ink, in English, asking for the file afresh. Like any web request, it comes from your internet address. GitHub, who host this site, can see that and may log it, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<p><strong>What it doesn’t send:</strong> your notes, your name, an account, an identifier, a cookie, or which version of Ink you have. We don’t collect your address or keep anything from the request.</p>
+<p>The answer is a version number and a link to this site. Ink reads nothing else from it.</p>
+<h2>Ink for Mac: speaking a note</h2>
+<p>The microphone is used only while the Inkling panel, the panel you speak into, is open. Your Mac turns speech into text itself when it can. Otherwise Apple’s speech recognition does, under Apple’s privacy policy. Ink on the iPhone doesn’t use the microphone.</p>
+<h2>Ink 1.x for iPhone</h2>
+<p>Versions before 2.0 also showed Ditto’s work from your Mac, through files in your own iCloud Drive. They talked to no server of ours either.</p>
 <h2>Crash reports</h2>
-<p>If you choose to share crash reports with developers in your device’s settings, Apple passes them to us. They contain no notes.</p>
-
+<p>If your device’s settings share crash reports with developers, Apple passes Ink’s to us. They contain no notes.</p>
+<h2>This website</h2>
+<p>We don’t count visitors here, and we set no cookies. Your browser keeps two small things for this site, and neither is sent to us: light or dark, if you choose one, and, until you close the tab, how far down the front page you were, so that reloading it partway down doesn’t play its opening again. GitHub hosts the site, and can see and may log the internet address you visit from, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 <h2>Children</h2>
-<p>Ink &amp; Ditto collects no personal information from anyone, including children.</p>
-
-<h2>Changes and contact</h2>
-<p>If this policy changes, this page will say so, with a new date. Questions: <a href="mailto:support@inkandditto.com">support@inkandditto.com</a>.</p>
-
+<p>Ink collects no personal information from anyone, including children.</p>
+<h2>Changes and questions</h2>
+<p>If this policy changes, this page will say so, with a new date. Write to <a href="mailto:support@inkandditto.com">support@inkandditto.com</a> with any questions.</p>
 </main>
 </body>
 </html>
