@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to turn Apple Notes into Markdown · Ink</title>
+<meta name="description" content="Export your Apple Notes as Markdown files on an iPhone or a Mac, step by step, with no extra app to buy.">
+<link rel="canonical" href="https://inkandditto.com/apple-notes-to-markdown">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://inkandditto.com/apple-notes-to-markdown">
+<meta property="og:title" content="How to turn Apple Notes into Markdown">
+<meta property="og:description" content="Export your Apple Notes as Markdown files on an iPhone or a Mac, step by step, with no extra app to buy.">
+<meta property="og:image" content="https://inkandditto.com/assets/og-ink-drawn.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
+<script>
+  // The look chosen on the front page, before the first paint, with the theme colour to match.
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.dataset.theme = t;
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.remove(); });
+      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#0B0B0B" : "#FBFAF9";
+      document.head.appendChild(m);
+    }
+  } catch (e) {}
+</script>
+<link rel="icon" href="assets/icon-ink.png">
+<link rel="apple-touch-icon" href="assets/icon-ink.png">
+<style>
+/* The old site's page for words: one centred column, as a note is set in the app. San Francisco throughout,
+   the paper and ink of the front page, graphite only. */
+:root {
+  --paper: #FBFAF9;
+  --ink: #171717;
+  --ink-2: rgba(23, 23, 23, 0.62);
+  --rule: rgba(23, 23, 23, 0.38);
+  --fill: rgba(23, 23, 23, 0.06);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --column: 40rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+    --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
+  --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+}
+/* (The old page kept a margin on the left for Markdown marks; these pages have none, so the column is centred.) */
+.page { max-width: var(--column); margin-inline: auto; padding-block: 3.5rem 5rem; position: relative; }
+
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1rem; max-width: 36rem; }
+strong { font-weight: 600; }
+.nb { white-space: nowrap; }
+
+.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; text-wrap: balance; }
+.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; text-wrap: balance; }
+.doc p, .doc li { max-width: 38rem; text-wrap: pretty; }
+.doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.doc ol { padding-left: 1.5rem; margin: 0 0 1rem; }
+.doc li { margin-bottom: 0.35rem; }
+.doc .meta { color: var(--ink-2); margin: 0 0 2rem; }
+.doc .back { position: relative; display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
+.doc .back::after { content: ""; position: absolute; inset: -0.55rem -0.75rem; }   /* a finger's room, without moving anything */
+@media (hover: hover) { .doc .back:hover { color: var(--ink); } }
+.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main class="page doc">
+<a class="back" href="./">← Ink</a>
+<h1>How to turn Apple Notes into Markdown</h1>
+<p class="meta">Apple Notes can do this by itself. An iPhone sends one note at a time. A Mac can do a whole folder.</p>
+<p>Markdown is plain text with a few marks in it: a # for a heading, a dash for a list. Almost any app can open it, so it’s a good way to keep notes you’ll want in ten years.</p>
+<h2>On an iPhone</h2>
+<p>You’ll need iOS&nbsp;26 or later.</p>
+<ol>
+<li>In Notes, open the note.</li>
+<li>Tap Share.</li>
+<li>Tap Export as Markdown. If you can’t see it, tap View More.</li>
+<li>Choose where it goes: Files, or an app that takes Markdown.</li>
+</ol>
+<p>If Notes shows Share a Link, it’s about to share the note with someone, and sends a link. Export as Markdown is the one that sends the note itself.</p>
+<h2>On a Mac</h2>
+<p>You’ll need macOS&nbsp;26 or later.</p>
+<ol>
+<li>In Notes, select the notes you want.</li>
+<li>Choose File, then Export To, then Markdown. On macOS&nbsp;26 it says Export as.</li>
+<li>Save them to a folder.</li>
+</ol>
+<p>Notes doesn’t keep your folders when it exports. To keep them, do one Notes folder at a time and save each to a folder of its own.</p>
+<h2>Before you delete anything</h2>
+<p>Your notes stay in Apple Notes, because this makes copies. Open a few of the copies first, especially from notes with tables, drawings or scans.</p>
+<h2>If you’d like to keep writing in them</h2>
+<p>We make a quiet notes app for iPhone called Ink, and your notes are Markdown files from the start, in a folder on your iPhone or in your iCloud Drive. (Lock one, and it’s encrypted instead.) It’s free, with no account.</p>
+<p>On an iPhone, choose Ink at step&nbsp;4 and the note arrives, pictures and all. From a Mac, save the folder in iCloud Drive. Then, on your iPhone, open Settings in Ink, tap Import Notes…, then Apple Notes, and choose it.</p>
+<p><a href="https://apps.apple.com/app/id6820760549">Get Ink on the App&nbsp;Store</a>.</p>
+<p>Coming from Bear, Obsidian or Notion? <a href="support#bring">Bring your notes with&nbsp;you.</a></p>
+</main>
+</body>
+</html>
