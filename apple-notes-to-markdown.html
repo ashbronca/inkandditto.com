@@ -6,6 +6,7 @@
 <title>How to turn Apple Notes into Markdown · Ink</title>
 <meta name="description" content="Export your Apple Notes as Markdown files on an iPhone or a Mac, step by step, with no extra app to buy.">
 <link rel="canonical" href="https://inkandditto.com/apple-notes-to-markdown">
+<meta name="apple-itunes-app" content="app-id=6820760549">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://inkandditto.com/apple-notes-to-markdown">
 <meta property="og:title" content="How to turn Apple Notes into Markdown">
@@ -40,17 +41,18 @@
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --column: 40rem;
+  --d0: #424242; --d1: #212121; --d2: #141414; --d3: #0C0C0C; --gloss: .5; --rim: 0; --eye: #FBFAF9;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
-    --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
+    --fill: rgba(234, 234, 234, 0.07); --d0: #565656; --d1: #2F2F2F; --d2: #262626; --d3: #1C1C1C; --gloss: .36; --rim: .62; --eye: #EAEAEA; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
-  --fill: rgba(234, 234, 234, 0.07); color-scheme: dark;
+  --fill: rgba(234, 234, 234, 0.07); --d0: #565656; --d1: #2F2F2F; --d2: #262626; --d3: #1C1C1C; --gloss: .36; --rim: .62; --eye: #EAEAEA; color-scheme: dark;
 }
 
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
@@ -79,11 +81,28 @@ strong { font-weight: 600; }
 .doc .back::after { content: ""; position: absolute; inset: -0.55rem -0.75rem; }   /* a finger's room, without moving anything */
 @media (hover: hover) { .doc .back:hover { color: var(--ink); } }
 .doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.doc .home { position: relative; display: inline-block; margin-bottom: 2.25rem; color: var(--ink); line-height: 0; }
+.doc .home::after { content: ""; position: absolute; inset: -0.75rem; }
+.home svg.lock { height: 22px; width: auto; overflow: visible; }
+.lock .wm { fill: none; stroke: currentColor; stroke-width: 25; stroke-linecap: round; stroke-linejoin: round; } .lock .wm circle { fill: currentColor; stroke: none; }
+.lock .eyes { fill: var(--eye); } .lock .lash { display: none; }
+.doc h1 { font-size: clamp(1.8rem, 4vw, 2rem); margin-bottom: 0.75rem; }
+.doc h2 { margin-top: 3rem; }
+.doc b { font-weight: 600; }
+.get { display: inline-flex; align-items: center; padding: 0.8rem 1.35rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; margin: 0.35rem 0 0.75rem; }
 </style>
 </head>
 <body>
 <main class="page doc">
-<a class="back" href="./">← Ink</a>
+<a class="home" href="./"><span class="vh">Ink, home</span><svg class="lock" viewBox="0 -163.5 465 176" aria-hidden="true">
+        <g class="wm"><path d="M12.5 0L12.5 -100"/><path d="M56.5 0 L56.5 -58 L56.57 -61.92 L56.76 -65.15 L57.09 -68.14 L57.54 -70.97 L58.12 -73.65 L58.83 -76.22 L59.66 -78.66 L60.62 -80.99 L61.69 -83.19 L62.88 -85.28 L64.19 -87.24 L65.61 -89.07 L67.13 -90.77 L68.77 -92.34 L70.51 -93.77 L72.34 -95.06 L74.28 -96.21 L76.32 -97.21 L78.45 -98.05 L80.69 -98.75 L83.05 -99.3 L85.54 -99.69 L88.23 -99.92 L91.5 -100 L94.77 -99.92 L97.46 -99.69 L99.95 -99.3 L102.31 -98.75 L104.55 -98.05 L106.68 -97.21 L108.72 -96.21 L110.66 -95.06 L112.49 -93.77 L114.23 -92.34 L115.87 -90.77 L117.39 -89.07 L118.81 -87.24 L120.12 -85.28 L121.31 -83.19 L122.38 -80.99 L123.34 -78.66 L124.17 -76.22 L124.88 -73.65 L125.46 -70.97 L125.91 -68.14 L126.24 -65.15 L126.43 -61.92 L126.5 -58 L126.5 0"/><path d="M172.5 0L172.5 -136M172.5 -34L228.5 -100M192.66 -57.76L232.5 0"/><circle cx="12.5" cy="-148" r="15.5"/></g>
+        <svg class="ditto" x="262.29" y="-167.84" width="225.42" height="191.607" viewBox="0 0 40 34" overflow="visible">
+          <defs><radialGradient id="ag" cx=".5" cy=".56" r=".56" fx=".36" fy=".3"><stop offset="0" style="stop-color:var(--d0)"/><stop offset=".5" style="stop-color:var(--d1)"/><stop offset=".86" style="stop-color:var(--d2)"/><stop offset="1" style="stop-color:var(--d3)"/></radialGradient>
+          <linearGradient id="as" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" style="stop-opacity:var(--gloss)"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAEAEA" style="stop-opacity:var(--rim)"/><stop offset=".7" stop-color="#EAEAEA" stop-opacity="0"/></linearGradient>
+          <filter id="ah" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".35"/></filter><clipPath id="ac"><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z"/></clipPath></defs><g class="stand"><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z" fill="url(#ag)"/><g clip-path="url(#ac)" fill="none"><path d="M9.9 17.9C10.1 14.6 12 11.7 15.1 10.2C16.6 9.5 17.6 10.4 16.7 11.3C14.6 13 13.1 15.1 12.5 17.6C12.1 19.2 9.9 19.4 9.9 17.9Z" fill="url(#as)" filter="url(#ah)"/><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z" stroke="url(#ar)" stroke-width="1.1" filter="url(#ah)"/></g>
+          <g class="eyes"><ellipse cx="16.1" cy="21.05" rx="1.95" ry="3.05"/><ellipse cx="23.9" cy="21.05" rx="1.95" ry="3.05"/></g><path class="lash" d="M13.9 21.6Q16.1 23.5 18.3 21.6M21.7 21.6Q23.9 23.5 26.1 21.6"/></g></svg></svg></a>
 <h1>How to turn Apple Notes into Markdown</h1>
 <p class="meta">Apple Notes can do this by itself. An iPhone sends one note at a time. A Mac can do a whole folder.</p>
 <p>Markdown is plain text with a few marks in it: a # for a heading, a dash for a list. Almost any app can open it, so it’s a good way to keep notes you’ll want in ten years.</p>
@@ -91,8 +110,8 @@ strong { font-weight: 600; }
 <p>You’ll need iOS&nbsp;26 or later.</p>
 <ol>
 <li>In Notes, open the note.</li>
-<li>Tap Share.</li>
-<li>Tap Export as Markdown. If you can’t see it, tap View More.</li>
+<li>Tap <b>Share</b>.</li>
+<li>Tap <b>Export as Markdown</b>. If you can’t see it, tap <b>View More</b>.</li>
 <li>Choose where it goes: Files, or an app that takes Markdown.</li>
 </ol>
 <p>If Notes shows Share a Link, it’s about to share the note with someone, and sends a link. Export as Markdown is the one that sends the note itself.</p>
@@ -100,7 +119,7 @@ strong { font-weight: 600; }
 <p>You’ll need macOS&nbsp;26 or later.</p>
 <ol>
 <li>In Notes, select the notes you want.</li>
-<li>Choose File, then Export To, then Markdown. On macOS&nbsp;26 it says Export as.</li>
+<li>Choose <b>File › Export To › Markdown</b>. On macOS&nbsp;26, it’s <b>Export as</b>.</li>
 <li>Save them to a folder.</li>
 </ol>
 <p>To keep your folders, do one Notes folder at a time and save each to a folder of its own.</p>
@@ -108,8 +127,8 @@ strong { font-weight: 600; }
 <p>Your notes stay in Apple Notes, because this makes copies. Open a few of the copies first, especially from notes with tables, drawings or scans.</p>
 <h2>If you’d like to keep writing in them</h2>
 <p>We make a quiet notes app for iPhone called Ink, and your notes are Markdown files from the start, in a folder on your iPhone or in your iCloud Drive. (Lock one, and it’s encrypted instead.) It’s free, with no account.</p>
+<p><a class="get" href="https://apps.apple.com/app/id6820760549">Download on the App&nbsp;Store</a></p>
 <p>On an iPhone, choose Ink at step&nbsp;4 and the note arrives, pictures and all. From a Mac, save the folder in iCloud Drive. Then, on your iPhone, open Settings in Ink, tap Import Notes…, then Apple Notes, and choose it.</p>
-<p><a href="https://apps.apple.com/app/id6820760549">Get Ink on the App&nbsp;Store</a>.</p>
 <p>Coming from Bear, Obsidian or Notion? <a href="support#bring">Bring your notes with&nbsp;you.</a></p>
 </main>
 </body>
