@@ -15,86 +15,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
-<script>
-  // The look chosen on the front page, before the first paint, with the theme colour to match.
-  try {
-    var t = localStorage.getItem("theme");
-    if (t === "light" || t === "dark") {
-      document.documentElement.dataset.theme = t;
-      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.remove(); });
-      var m = document.createElement("meta"); m.name = "theme-color"; m.content = t === "dark" ? "#0B0B0B" : "#FBFAF9";
-      document.head.appendChild(m);
-    }
-  } catch (e) {}
-</script>
 <link rel="icon" href="assets/icon-ink.png">
 <link rel="apple-touch-icon" href="assets/icon-ink.png">
 <style>
-/* The old site's page for words: one centred column, as a note is set in the app. San Francisco throughout,
-   the paper and ink of the front page, graphite only. */
+/* The front page's siblings: its paper, its two weights, its margins. The name leads home. With room, the heading keeps the
+   left margin and the words keep the right-hand column, as the front page's last section does. */
 :root {
-  --paper: #FBFAF9;
-  --ink: #171717;
-  --ink-2: rgba(23, 23, 23, 0.62);
-  --rule: rgba(23, 23, 23, 0.38);
-  --fill: rgba(23, 23, 23, 0.06);
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --column: 40rem;
+  color-scheme: light dark;
+  --paper: #FBFAF9; --ink: #171717; --soft: #666665; --rule: rgba(23,23,23,.38); --fill: rgba(23,23,23,.06);
   --d0: #424242; --d1: #212121; --d2: #141414; --d3: #0C0C0C; --gloss: .5; --rim: 0; --eye: #FBFAF9;
-  color-scheme: light;
+  --m: max(16px, 4.1vw);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
-    --fill: rgba(234, 234, 234, 0.07); --d0: #565656; --d1: #2F2F2F; --d2: #262626; --d3: #1C1C1C; --gloss: .36; --rim: .62; --eye: #EAEAEA; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0B0B0B; --ink: #EAEAEA; --ink-2: rgba(234, 234, 234, 0.66); --rule: rgba(234, 234, 234, 0.4);
-  --fill: rgba(234, 234, 234, 0.07); --d0: #565656; --d1: #2F2F2F; --d2: #262626; --d3: #1C1C1C; --gloss: .36; --rim: .62; --eye: #EAEAEA; color-scheme: dark;
-}
-
-html { -webkit-text-size-adjust: 100%; background: var(--paper); }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
-}
-/* (The old page kept a margin on the left for Markdown marks; these pages have none, so the column is centred.) */
-.page { max-width: var(--column); margin-inline: auto; padding-block: 3.5rem 5rem; position: relative; }
-
-a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
-p { margin: 0 0 1rem; max-width: 36rem; }
-strong { font-weight: 600; }
-.nb { white-space: nowrap; }
-
-.doc h1 { font: 700 clamp(1.8rem, 4vw, 2.2rem)/1.15 var(--sans); margin: 0 0 0.4rem; letter-spacing: -0.01em; text-wrap: balance; }
-.doc h2 { font: 600 1.15rem/1.3 var(--sans); margin: 2.2rem 0 0.5rem; text-wrap: balance; }
-.doc p, .doc li { max-width: 38rem; text-wrap: pretty; }
-.doc ul { padding-left: 1.25rem; margin: 0 0 1rem; }
-.doc ol { padding-left: 1.5rem; margin: 0 0 1rem; }
-.doc li { margin-bottom: 0.35rem; }
-.doc .meta { color: var(--ink-2); margin: 0 0 2rem; }
-.doc .back { position: relative; display: inline-block; margin-bottom: 2rem; color: var(--ink-2); text-decoration: none; }
-.doc .back::after { content: ""; position: absolute; inset: -0.55rem -0.75rem; }   /* a finger's room, without moving anything */
-@media (hover: hover) { .doc .back:hover { color: var(--ink); } }
-.doc code { font: 0.92em var(--mono); background: var(--fill); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { :root {
+  --paper: #0B0B0B; --ink: #EAEAEA; --soft: #9A9A9A; --rule: rgba(234,234,234,.4); --fill: rgba(234,234,234,.07);
+  --d0: #565656; --d1: #2F2F2F; --d2: #262626; --d3: #1C1C1C; --gloss: .4; --rim: .62; --eye: #EAEAEA;
+} }
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+main { max-width: calc(38rem + 2 * var(--m)); padding: 2.75rem var(--m) 0; }
+h1 { margin: 0 0 1.125rem; font: 400 2.125rem/1.18 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.016em; text-wrap: balance; }
+h2 { margin: 2.75rem 0 .5rem; font: 500 1.0625rem/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.011em; text-wrap: balance; }
+p, li { text-wrap: pretty; } p, ul, ol { margin: 0 0 1rem; } ul { padding-left: 1.25rem; } ol { padding-left: 1.5rem; } li { margin-bottom: .35rem; }
+strong, b { font-weight: 500; } .nb { white-space: nowrap; }
+code { font: .92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--fill); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: inherit; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.meta { color: var(--soft); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.doc .home { position: relative; display: inline-block; margin-bottom: 2.25rem; color: var(--ink); line-height: 0; }
-.doc .home::after { content: ""; position: absolute; inset: -0.75rem; }
-.home svg.lock { height: 22px; width: auto; overflow: visible; }
-.lock .wm { fill: none; stroke: currentColor; stroke-width: 25; stroke-linecap: round; stroke-linejoin: round; } .lock .wm circle { fill: currentColor; stroke: none; }
-.lock .eyes { fill: var(--eye); } .lock .lash { display: none; }
-.doc h1 { font-size: clamp(1.8rem, 4vw, 2rem); margin-bottom: 0.75rem; }
-.doc h2 { margin-top: 3rem; }
-.doc b { font-weight: 600; }
-.get { display: inline-flex; align-items: center; padding: 0.8rem 1.35rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; margin: 0.35rem 0 0.75rem; }
+
+/* The name and Ditto, as the app draws them */
+.home { position: relative; display: block; width: max-content; margin-bottom: 4rem; line-height: 0; } .home::after { content: ""; position: absolute; inset: -.75rem; }
+.lock { height: 28px; width: auto; overflow: visible; }
+.wm path { fill: none; stroke: var(--ink); stroke-width: 25; stroke-linecap: round; stroke-linejoin: round; } .wm circle { fill: var(--ink); } .eyes { fill: var(--eye); }
+
+.get { display: inline-block; margin: .35rem 0 .75rem; padding: .8rem 1.5rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 500; line-height: 1.4; text-decoration: none; }
+.get:active { opacity: .8; } .get:focus-visible { outline-color: var(--ink); border-radius: 99px; }
+.foot { padding: 5rem var(--m) 2.5rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: 6px 24px; } .foot a { text-decoration: none; } .foot a[aria-current] { color: var(--ink); } .foot span { flex-basis: 100%; }
+
+@media (min-width: 60em) {
+  :root { --m: clamp(40px, 9vw, 280px); --col: clamp(320px, 36vw, 600px); }
+  main { position: relative; max-width: none; min-height: 24rem; padding: 11rem var(--m) 0; padding-left: calc(100% - var(--m) - var(--col)); }
+  .home { position: absolute; left: var(--m); top: 4rem; margin: 0; } .lock { height: 34px; }
+  h1 { position: absolute; left: var(--m); top: 11rem; width: calc(100% - 2 * var(--m) - var(--col) - 5vw); margin: -.48em 0 0; font-size: clamp(2.375rem, 3.7vw, 4.25rem); line-height: 1.12; letter-spacing: -.02em; }
+  .foot { padding-top: 7rem; }
+}
 </style>
 </head>
 <body>
-<main class="page doc">
+<main>
 <a class="home" href="./"><span class="vh">Ink, home</span><svg class="lock" viewBox="0 -163.5 465 176" aria-hidden="true">
         <g class="wm"><path d="M12.5 0L12.5 -100"/><path d="M56.5 0 L56.5 -58 L56.57 -61.92 L56.76 -65.15 L57.09 -68.14 L57.54 -70.97 L58.12 -73.65 L58.83 -76.22 L59.66 -78.66 L60.62 -80.99 L61.69 -83.19 L62.88 -85.28 L64.19 -87.24 L65.61 -89.07 L67.13 -90.77 L68.77 -92.34 L70.51 -93.77 L72.34 -95.06 L74.28 -96.21 L76.32 -97.21 L78.45 -98.05 L80.69 -98.75 L83.05 -99.3 L85.54 -99.69 L88.23 -99.92 L91.5 -100 L94.77 -99.92 L97.46 -99.69 L99.95 -99.3 L102.31 -98.75 L104.55 -98.05 L106.68 -97.21 L108.72 -96.21 L110.66 -95.06 L112.49 -93.77 L114.23 -92.34 L115.87 -90.77 L117.39 -89.07 L118.81 -87.24 L120.12 -85.28 L121.31 -83.19 L122.38 -80.99 L123.34 -78.66 L124.17 -76.22 L124.88 -73.65 L125.46 -70.97 L125.91 -68.14 L126.24 -65.15 L126.43 -61.92 L126.5 -58 L126.5 0"/><path d="M172.5 0L172.5 -136M172.5 -34L228.5 -100M192.66 -57.76L232.5 0"/><circle cx="12.5" cy="-148" r="15.5"/></g>
         <svg class="ditto" x="262.29" y="-167.84" width="225.42" height="191.607" viewBox="0 0 40 34" overflow="visible">
@@ -102,7 +71,7 @@ strong { font-weight: 600; }
           <linearGradient id="as" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" style="stop-opacity:var(--gloss)"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAEAEA" style="stop-opacity:var(--rim)"/><stop offset=".7" stop-color="#EAEAEA" stop-opacity="0"/></linearGradient>
           <filter id="ah" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".35"/></filter><clipPath id="ac"><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z"/></clipPath></defs><g class="stand"><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z" fill="url(#ag)"/><g clip-path="url(#ac)" fill="none"><path d="M9.9 17.9C10.1 14.6 12 11.7 15.1 10.2C16.6 9.5 17.6 10.4 16.7 11.3C14.6 13 13.1 15.1 12.5 17.6C12.1 19.2 9.9 19.4 9.9 17.9Z" fill="url(#as)" filter="url(#ah)"/><path d="M11.3 31.95C9.43 31.9 7.67 31.8 6.52 31.03C5.37 30.27 4.83 28.83 4.5 27.28C4.17 25.73 4.03 24.07 4.33 21.87C4.63 19.67 5.37 16.93 6.55 14.68C7.73 12.43 9.37 10.67 11.72 9.37C14.07 8.07 17.13 7.23 20.12 7.25C23.1 7.27 26 8.13 28.23 9.48C30.47 10.83 32.03 12.67 33.23 14.93C34.43 17.2 35.27 19.9 35.62 22.07C35.97 24.23 35.83 25.87 35.52 27.38C35.2 28.9 34.7 30.3 33.57 31.05C32.43 31.8 30.67 31.9 28.8 31.95C26.93 32 24.97 32 23 32C21.03 32 19.07 32 17.1 32C15.13 32 13.17 32 11.3 31.95Z" stroke="url(#ar)" stroke-width="1.1" filter="url(#ah)"/></g>
-          <g class="eyes"><ellipse cx="16.1" cy="21.05" rx="1.95" ry="3.05"/><ellipse cx="23.9" cy="21.05" rx="1.95" ry="3.05"/></g><path class="lash" d="M13.9 21.6Q16.1 23.5 18.3 21.6M21.7 21.6Q23.9 23.5 26.1 21.6"/></g></svg></svg></a>
+          <g class="eyes"><ellipse cx="16.1" cy="21.05" rx="1.95" ry="3.05"/><ellipse cx="23.9" cy="21.05" rx="1.95" ry="3.05"/></g></g></svg></svg></a>
 <h1>How to turn Apple Notes into Markdown</h1>
 <p class="meta">Apple Notes can do this by itself. An iPhone sends one note at a time. A Mac can do a whole folder.</p>
 <p>Markdown is plain text with a few marks in it: a # for a heading, a dash for a list. Almost any app can open it, so it’s a good way to keep notes you’ll want in ten years.</p>
@@ -131,5 +100,6 @@ strong { font-weight: 600; }
 <p>On an iPhone, choose Ink at step&nbsp;4 and the note arrives, pictures and all. From a Mac, save the folder in iCloud Drive. Then, on your iPhone, open Settings in Ink, tap Import Notes…, then Apple Notes, and choose it.</p>
 <p>Coming from Bear, Obsidian or Notion? <a href="support#bring">Bring your notes with&nbsp;you.</a></p>
 </main>
+<footer class="foot"><a href="support">Support</a><a href="privacy">Privacy</a><a href="apple-notes-to-markdown" aria-current="page">Coming from Apple&nbsp;Notes</a><span>Made by Ash Bronca in&nbsp;Australia.</span></footer>
 </body>
 </html>
